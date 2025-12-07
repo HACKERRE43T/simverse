@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Right Solutions A.I. - Future Intelligence</title>
+    
+    <!-- FAVICON (The Logo in the Tab) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --accent: #ec4899;
+            --bg: #020617;
+            --glass: rgba(30, 41, 59, 0.4);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND FX --- */
+        .ambient-glow {
+            position: fixed;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+            top: -100px; left: -100px;
+            z-index: -1;
+            animation: pulse 10s infinite alternate;
+        }
+        .ambient-glow.two {
+            top: auto; bottom: -100px; left: auto; right: -100px;
+            background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 70%);
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+
+        /* --- NAV --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 5%;
+            backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100;
+            border-bottom: 1px solid var(--border);
+            background: rgba(2, 6, 23, 0.8);
+        }
+        .logo {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            background-clip: text;
+            background-clip: text;
+            background-clip: text;
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo span { font-size: 1.8rem; }
+
+        /* --- HERO --- */
+        header {
+            text-align: center;
+            padding: 100px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        p.subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto; margin-right: auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(139, 92, 246, 0.6);
+        }
+
+        /* --- MOCKUP --- */
+        .app-mockup {
+            margin: 50px auto;
+            max-width: 800px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        .mockup-header {
+            display: flex; gap: 8px; margin-bottom: 20px;
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #334155; }
+        .dot.red { background: #ef4444; } .dot.yellow { background: #eab308; } .dot.green { background: #22c55e; }
+
+        /* --- FEATURES --- */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            width: 60px; height: 60px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 50px 5%;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow two"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">
+            <span>⚡</span> Right Solutions A.I.
+        </div>
+        <a href="https://simversebeta.vercel.app/" class="btn btn-primary nav-btn" target="_blank">Launch App</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div style="display: inline-block; padding: 8px 16px; background: rgba(139,92,246,0.1); border-radius: 20px; color: var(--primary); font-size: 0.9rem; margin-bottom: 20px; border: 1px solid rgba(139,92,246,0.2);">
+            ✨ Now with Real-Time Intelligence
+        </div>
+        <h1>Stop Guessing.<br>Start <span class="gradient-text">Simulating.</span></h1>
+        <p class="subtitle">
+            SimVerse is the world's first AI decision engine. We simulate your life choices against real-world data to predict the outcome before you commit.
+        </p>
+        
+        <a href="https://simversebeta.vercel.app/" class="btn btn-primary" target="_blank">
+            Try SimVerse Free <i class="fas fa-arrow-right"></i>
+        </a>
+    </header>
+
+    <!-- APP PREVIEW -->
+    <section style="padding: 0 20px;">
+        <div class="app-mockup">
+            <div class="mockup-header">
+                <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+            </div>
+            <!-- Stylized Chat Interface -->
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="align-self: flex-end; background: rgba(139, 92, 246, 0.2); color: white; padding: 12px 20px; border-radius: 15px 15px 0 15px; max-width: 60%;">
+                    Should I quit my job to start a bakery in 2025?
+                </div>
+                
+                <div style="display: flex; gap: 10px; align-items: center; margin: 10px 0;">
+                    <div style="height: 1px; background: rgba(255,255,255,0.1); flex: 1;"></div>
+                    <span style="font-size: 0.8rem; color: #64748b;">SIMULATING 2 SCENARIOS</span>
+                    <div style="height: 1px; background: rgba(255,255,255,0.1); flex: 1;"></div>
+                </div>
+
+                <div style="align-self: flex-start; background: rgba(255,255,255,0.05); border-left: 3px solid #60a5fa; padding: 15px; border-radius: 15px; width: 100%;">
+                    <strong style="color: #60a5fa; display: block; margin-bottom: 5px;">🧠 Logic Agent</strong>
+                    Market analysis shows a 14% rise in artisanal demand, but your financial context implies high risk without 6 months of savings.
+                </div>
+                
+                <div style="align-self: flex-start; background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; padding: 15px; border-radius: 15px; width: 100%; margin-top: 10px;">
+                    <strong style="color: #22c55e; font-size: 1.1rem;">✅ VERDICT: GO (Conditional)</strong>
+                    Only proceed if you start part-time first. The long-term upside outweighs the short-term risk.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-globe"></i></div>
+            <h3>Real-Time Data</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem;">
+                Unlike standard chat bots, SimVerse scans live Google News and Search data to ensure your advice is current.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-users-cog"></i></div>
+            <h3>Multi-Agent Council</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem;">
+                Your decision is debated by Logic, Risk, Vision, and Finance agents. Get a balanced perspective, not just text.
+            </p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+            <h3>Risk Verdicts</h3>
+            <p style="color: #94a3b8; font-size: 0.95rem;">
+                We don't just give advice; we give a verdict. Get a clear Green (GO) or Red (NO GO) signal based on your profile.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA FOOTER -->
+    <section style="text-align: center; padding: 100px 20px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Join the Family.</h2>
+        <p style="color: #94a3b8; margin-bottom: 30px;">Secure your decision making future today.</p>
+        <a href="https://simversebeta.vercel.app/" class="btn btn-primary" target="_blank">
+            Create Free Account
+        </a>
+    </section>
+
+    <footer>
+        <div style="font-size: 1.5rem; margin-bottom: 20px;">⚡ Right Solutions A.I.</div>
+        <p>&copy; 2025 Right Solutions A.I. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.5;">
+            Simulations are for advisory purposes only.
+        </p>
+    </footer>
+
+</body>
+</html>
